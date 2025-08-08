@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚽ サッカーリーグ管理システム
 
-## Getting Started
+予算0円で実現するサッカーリーグの試合運営・スコア管理・順位表管理システムです。
 
-First, run the development server:
+## 🚀 機能
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🎯 試合管理機能
+- **リアルタイムスコアボード**: 両チームの得点表示・操作
+- **タイマー機能**: 前半/後半タイマー、一時停止・再開・リセット
+- **得点記録**: 得点者名と時間の記録
+- **カード管理**: イエロー・レッドカードの記録
+
+### 📊 リーグ管理機能
+- **自動順位計算**: 勝ち点・得失点差・総得点による順位決定
+- **順位表表示**: 詳細な成績表示（試合数、勝敗、得点など）
+- **試合履歴**: 全試合の結果と詳細情報
+- **チーム管理**: チームと選手の登録・編集
+
+### 💾 データ管理機能
+- **LocalStorage保存**: ブラウザ内でのデータ永続化
+- **データエクスポート**: JSONファイルでのバックアップ
+- **データインポート**: バックアップからの復元
+- **データ共有**: JSONファイルによる手動共有
+
+## 🛠️ 技術構成
+
+- **フロントエンド**: Next.js 14+ (App Router)
+- **スタイリング**: Tailwind CSS
+- **状態管理**: React Context + Custom Hooks
+- **データ保存**: Browser LocalStorage
+- **ホスティング**: Vercel (無料プラン対応)
+
+## 📋 使用方法
+
+### 1. 初期セットアップ
+
+1. **開発サーバー起動**
+   ```bash
+   npm run dev
+   ```
+
+2. **ブラウザでアクセス**
+   - http://localhost:3000 にアクセス
+
+### 2. 基本的な使い方
+
+#### Step 1: チーム登録
+1. ホーム画面の「チーム管理」をクリック
+2. 「新規チーム追加」でチーム名を入力
+3. 必要に応じて選手も登録
+
+#### Step 2: 試合開始
+1. ホーム画面の「新しい試合を開始」をクリック
+2. ホームチーム・アウェイチームを選択
+3. 「試合開始」をクリック
+
+#### Step 3: 試合運営
+1. タイマーの「開始」ボタンで試合開始
+2. 得点時は「+1」ボタンまたは得点記録機能を使用
+3. カードがあればカード記録機能を使用
+4. 試合終了時は「試合終了」ボタンをクリック
+
+#### Step 4: 結果確認
+1. 「順位表」で現在の順位を確認
+2. 「試合履歴」で過去の試合結果を確認
+
+### 3. データ管理
+
+#### バックアップ
+1. 「設定・データ管理」→「データエクスポート」
+2. JSONファイルをダウンロードして保存
+
+#### 復元
+1. 「設定・データ管理」→「データインポート」
+2. 保存したJSONファイルを選択してアップロード
+
+## 📱 画面構成
+
+- **ホーム画面**: ダッシュボード・現在の試合・順位表（簡易版）
+- **試合運営画面**: スコアボード・タイマー・得点/カード記録
+- **チーム管理**: チーム・選手の登録・編集・削除
+- **順位表**: 詳細な順位表と統計情報
+- **試合履歴**: 全試合の結果と詳細
+- **設定**: データ管理・エクスポート/インポート
+
+## ⚠️ 重要な注意事項
+
+### データ保存について
+- データはブラウザのLocalStorageに保存されます
+- **ブラウザのキャッシュクリア**でデータが失われます
+- **定期的なデータエクスポート**を強く推奨します
+- 異なるブラウザ間でのデータ共有は手動で行ってください
+
+### 運用上の注意
+- 複数人で使用する場合は、交代で入力してください
+- 重要な試合前には必ずバックアップを取ってください
+- デバイスを変更する際は事前にデータエクスポートしてください
+
+## 🚀 本番デプロイ（Vercel無料プラン）
+
+1. **GitHubにプッシュ**
+   ```bash
+   git add .
+   git commit -m "Initial commit"
+   git push origin main
+   ```
+
+2. **Vercelでデプロイ**
+   - https://vercel.com でGitHubアカウントでログイン
+   - リポジトリを選択してデプロイ
+   - 自動的に `https://your-project-name.vercel.app` でアクセス可能
+
+## 🔧 カスタマイズ
+
+### 勝ち点システム変更
+`lib/storage.ts` の `calculateStandings` 関数で勝ち点を変更可能：
+```typescript
+homeStanding.points += 3; // 勝利時の勝ち点
+awayStanding.points += 1; // 引分時の勝ち点
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### デザインカスタマイズ
+Tailwind CSSクラスを変更してデザインをカスタマイズできます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📞 サポート
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+問題が発生した場合：
+1. ブラウザの開発者ツールでエラーを確認
+2. データエクスポートでバックアップを確保
+3. ページをリロードして再試行
+4. 必要に応じてデータインポートで復元
 
-## Learn More
+## 📄 ライセンス
 
-To learn more about Next.js, take a look at the following resources:
+このプロジェクトはオープンソースです。自由に使用・修正・再配布できます。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**🏆 サッカーリーグ管理システムで楽しいリーグ運営を！**

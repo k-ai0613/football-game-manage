@@ -1,0 +1,10 @@
+                  <span className="font-medium">{data.teams.length}</span>
+                </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
